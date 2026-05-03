@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  creatorProfile CreatorProfile?
+  messages       Message[]
+  deals          Deal[]
+  ideas          Idea[]
+}
+
+model CreatorProfile {
+  id           String   @id @default(uuid())
+  userId       String   @unique
+  creatorType  String?
+  language     String?
+  niche        String?
+  styleProfile Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Message {
+  id              String   @id @default(uuid())
+  userId          String
+  integrationId   String?
+  externalId      String?
+  threadId        String?
+  sender          String
+  subject         String?
+  bodyText        String?
+  receivedAt      DateTime
+  processed       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  deals Deal[]
+}
+
+model Deal {
+  id             String   @id @default(uuid())
+  userId         String
+  messageId      String?
+  brandName      String?
+  status         String   @default("new")
+  budget         Int?
+  confidenceScore Float?
+  extractedJson  Json?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user    User     @relation(fields: [userId], references: [id])
+  message Message? @relation(fields: [messageId], references: [id])
+}
+
+model Idea {
+  id          String   @id @default(uuid())
+  userId      String
+  content     String
+  source      String?
+  metadata    Json?
+  embedding   Unsupported("vector")?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
