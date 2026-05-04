@@ -1,8 +1,13 @@
-import { createApi, fakeBaseQuery } from '@reduxjs/toolkit/query/react'
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+
+const apiBaseUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:4000/api'
 
 export const creosApi = createApi({
-  baseQuery: fakeBaseQuery(),
+  baseQuery: fetchBaseQuery({
+    baseUrl: apiBaseUrl,
+    credentials: 'include',
+  }),
   endpoints: () => ({}),
   reducerPath: 'creosApi',
-  tagTypes: ['InboxThread', 'Idea', 'Priority'],
+  tagTypes: ['AuthSession', 'InboxThread', 'Idea', 'Priority'],
 })

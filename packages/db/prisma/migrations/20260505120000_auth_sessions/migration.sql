@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "User"
+ADD COLUMN "passwordHash" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "sessionVersion" INTEGER NOT NULL DEFAULT 0;
